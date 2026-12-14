@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王耕晨 · 个人主页</title>
+<meta name="description" content="王耕晨的个人主页 —— 金融专业在读，数据与代码爱好者">
+<!--
+  ============================================================
+  版式参照课程示例页（深蓝 + 米白，居中窄栏）
+  可替换区块都标了「可替换」注释，共 4 处：
+  头像汉字、简介两段、三张项目卡片、联系方式
+  ============================================================
+-->
+<style>
+  :root{
+    --navy:#1a3a5c;
+    --navy-deep:#12293f;
+    --navy-soft:#1e4a75;
+    --cream:#faf7f1;
+    --text:#3d3d3d;
+    --muted:#7d7d7d;
+    --line:#e9e4d9;
+    --pill:#f6f1e6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:14px;
+    line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 24px}
+
+  /* ---------- 顶部深蓝条 ---------- */
+  .band{background:var(--navy)}
+  .hero{display:flex;align-items:center;gap:18px;padding:38px 0 40px}
+  .avatar{
+    width:56px;height:56px;border-radius:50%;background:#fff;flex-shrink:0;
+    display:grid;place-items:center;color:var(--navy);
+    font-size:23px;font-weight:600;line-height:1;
+  }
+  .hero h1{color:#fff;font-size:26px;font-weight:600;line-height:1.3;letter-spacing:.01em}
+  .hero .tagline{
+    color:rgba(255,255,255,.74);font-size:12px;line-height:1.6;
+    border-left:2px solid rgba(255,255,255,.42);
+    padding-left:10px;margin-top:7px;
+  }
+
+  /* ---------- 章节标题 ---------- */
+  .sec-title{
+    display:inline-block;
+    color:var(--navy);font-size:17px;font-weight:600;line-height:1.4;
+    padding-bottom:9px;border-bottom:2px solid var(--navy);
+    margin-bottom:22px;
+  }
+
+  /* ---------- 简介 ---------- */
+  .intro{padding:52px 0 54px}
+  .intro p{color:#484848;font-size:14px}
+  .intro p+p{margin-top:16px}
+  .intro strong{color:var(--navy);font-weight:600}
+
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .tags span{
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:5px 15px;font-size:11.5px;color:#4a5568;line-height:1.6;
+  }
+
+  /* ---------- 课程项目 ---------- */
+  .projects{padding:0 0 56px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:18px 16px 16px;display:flex;flex-direction:column;
+    box-shadow:0 1px 2px rgba(26,58,92,.045);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 6px 18px rgba(26,58,92,.10);
+    border-color:#d9d2c4;
+  }
+  .ico{
+    width:38px;height:38px;border-radius:9px;
+    background:linear-gradient(140deg,#2b5580,#16334f);
+    display:grid;place-items:center;flex-shrink:0;
+  }
+  .card h3{color:var(--navy);font-size:14px;font-weight:600;margin-top:14px;line-height:1.5}
+  .card p{color:var(--muted);font-size:11.5px;line-height:1.9;margin-top:8px;flex:1}
+  .card .label{
+    align-self:flex-start;background:var(--pill);color:var(--navy);
+    font-size:10.5px;line-height:1.6;padding:3px 9px;border-radius:5px;
+    margin-top:14px;white-space:nowrap;
+  }
+
+  /* ---------- 联系方式 ---------- */
+  .contact{padding:46px 0 50px}
+  .contact .sec-title{color:#fff;border-bottom-color:rgba(255,255,255,.45)}
+  .contact p{color:rgba(255,255,255,.8);font-size:13px;max-width:34em}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .links a{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--navy-soft);color:#fff;text-decoration:none;
+    padding:10px 16px;border-radius:8px;font-size:12.5px;line-height:1.5;
+    transition:background .2s ease;
+  }
+  .links a:hover{background:#255b8c}
+  .links a .k{color:rgba(255,255,255,.62);font-size:11.5px}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    background:var(--navy-deep);text-align:center;
+    padding:18px 0;font-size:11px;color:rgba(255,255,255,.55);line-height:1.8;
+  }
+
+  /* ---------- 进场动画 ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .card{transition:none}
+  }
+
+  /* ---------- 窄屏 ---------- */
+  @media(max-width:640px){
+    .hero{padding:30px 0 32px}
+    .hero h1{font-size:23px}
+    .avatar{width:50px;height:50px;font-size:21px}
+    .intro{padding:40px 0 42px}
+    .cards{grid-template-columns:1fr}
+    .card p{flex:none}
+    .links a{width:100%;justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部 -->
+<div class="band">
+  <div class="wrap">
+    <div class="hero">
+      <!-- 可替换：头像里的汉字（一般取姓氏） -->
+      <div class="avatar">王</div>
+      <div>
+        <h1>王耕晨</h1>
+        <div class="tagline">金融专业在读 · 数据与代码爱好者</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- 简介 -->
+  <section class="intro">
+    <div class="wrap">
+      <div class="sec-title">简介</div>
+      <!-- 可替换：简介两段 -->
+      <p>
+        你好，我是王耕晨，一名金融专业的在读学生。在看宏观、微观和公司理财的过程中，
+        我越来越觉得真正难的不是记住结论，而是<strong>把结论背后的数据看清楚</strong>——
+        一个数字是怎么算出来的，一条曲线为什么那样走。
+      </p>
+      <p>
+        课余时间自学了 Python、数据清洗与可视化工具，试着把课堂上的金融概念搬到真实数据里跑一遍。
+        以下是我近期完成的三个课程项目。
+      </p>
+      <div class="tags">
+        <span>Python</span>
+        <span>数据分析</span>
+        <span>金融</span>
+        <span>可视化</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 课程项目 -->
+  <section class="projects">
+    <div class="wrap">
+      <div class="sec-title">课程项目</div>
+      <div class="cards">
+
+        <!-- 可替换：卡片一 -->
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M3 9h18"/>
+              <circle cx="6.6" cy="6.5" r=".7" fill="#fff" stroke="none"/>
+              <circle cx="9.2" cy="6.5" r=".7" fill="#fff" stroke="none"/>
+            </svg>
+          </div>
+          <h3>个人主页上线</h3>
+          <p>建 GitHub 公开仓库，用 GitHub Pages 部署到公网，作为后面三周所有作业的主页。</p>
+          <span class="label">作业一 · 网页部署</span>
+        </article>
+
+        <!-- 可替换：卡片二 -->
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7.5V12l3.2 2"/>
+            </svg>
+          </div>
+          <h3>定时数据日报</h3>
+          <p>抓取公开榜单数据，每天定时汇总成一份日报并推送，跑通「抓取 → 分析 → 发送」的自动化链路。</p>
+          <span class="label">作业二 · 自动化</span>
+        </article>
+
+        <!-- 可替换：卡片三 -->
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h8l4 4v14H6z"/>
+              <path d="M14 3v4h4"/>
+              <path d="M9 12.5h6M9 16h4"/>
+            </svg>
+          </div>
+          <h3>财报问答库</h3>
+          <p>从巨潮下载 10 家上市公司年报，切成带「公司·页码」的片段建库，提问时召回原文并标注出处。</p>
+          <span class="label">作业三 · 检索增强</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 联系方式 -->
+<div class="band contact">
+  <div class="wrap">
+    <div class="sec-title">联系方式</div>
+    <!-- 可替换：联系说明 + 链接 -->
+    <p>如果你对这几个项目感兴趣，或者想聊聊金融数据分析，欢迎在 GitHub 上找我。</p>
+    <div class="links">
+      <a href="https://github.com/GCwang0129" target="_blank" rel="noopener">
+        <span class="k">GitHub</span> @GCwang0129
+      </a>
+      <a href="https://github.com/GCwang0129/homepage-demo" target="_blank" rel="noopener">
+        <span class="k">仓库</span> homepage-demo
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>© <span id="year">2026</span> 王耕晨 · 用数据理解世界</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.intro, .projects, .card').forEach(function (el) {
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+</script>
+</body>
+</html>
